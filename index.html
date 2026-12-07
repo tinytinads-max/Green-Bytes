@@ -4,1008 +4,1489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Green Spice - Pure, natural and traditional spices for your kitchen.">
-
-<title>Green Spice | Freshness in Every Spice</title>
+<meta name="description" content="Green Bytes — pure, natural spices for everyday cooking.">
+<meta name="theme-color" content="#f7f3eb">
+<title>Green Bytes | Pure Spices, Naturally</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --green: #17652c;
-  --green-dark: #073d20;
-  --green-deep: #082f1d;
-  --green-light: #edf6e8;
-  --text: #202820;
-  --muted: #59635a;
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --green:#078c62;
+  --deep:#14543e;
+  --orange:#e88b2c;
+  --cream:#f7f3eb;
+  --ink:#1d2923;
+  --muted:#7b817b;
 }
 
-* {
-  box-sizing: border-box;
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 86px;
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:#fff;
 }
 
-body {
-  margin: 0;
-  width: 100%;
-  overflow-x: hidden;
-  color: var(--text);
-  background: #fff;
-  font-family: var(--sans);
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.page-width {
-  width: min(100% - 8vw, 1440px);
-  margin-inline: auto;
-}
+a{text-decoration:none;color:inherit}
 
 /* HEADER */
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  background: rgba(255,255,255,.97);
-  box-shadow: 0 2px 16px rgba(15,55,25,.06);
+.site-header{
+  height:82px;
+  background:rgba(250,248,243,.97);
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid rgba(20,84,62,.07);
 }
 
-.header-inner {
-  min-height: 82px;
-  width: min(100% - 8vw, 1440px);
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
+.nav-wrap{
+  height:100%;
+  max-width:1240px;
+  padding:0 28px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
 }
 
-/* RESPONSIVE LOGO */
-
-.brand {
-  display: flex;
-  align-items: center;
-  flex-shrink: 1;
-  min-width: 0;
-  max-width: 40%;
+.brand img{
+  width:116px;
+  height:58px;
+  object-fit:contain;
+  display:block;
 }
 
-.brand img {
-  width: clamp(120px, 15vw, 220px);
-  height: auto;
-  max-height: 70px;
-  object-fit: contain;
-  object-position: left center;
-  display: block;
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:32px;
 }
 
-.primary-nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 4vw, 65px);
+.main-nav a{
+  font-size:12px;
+  font-weight:600;
+  color:#4c554f;
+  transition:.2s;
 }
 
-.nav-link {
-  position: relative;
-  padding: 12px 0;
-  color: #102d1a;
-  font-size: 1rem;
-  font-weight: 600;
-  white-space: nowrap;
+.main-nav a:hover,
+.main-nav a.active{color:var(--green)}
+
+.nav-cta{
+  font-size:11px;
+  font-weight:700;
+  background:var(--green);
+  color:white;
+  padding:12px 17px;
+  border-radius:2px;
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  width: 0;
-  height: 2px;
-  background: var(--green);
-  transition: width .25s ease;
+.nav-cta span{margin-left:8px}
+
+.menu-toggle{
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+  color:var(--deep);
+  cursor:pointer;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
+/* FULL WIDTH HERO BANNER SLIDER */
+
+.hero{
+  width:100%;
+  min-height:570px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background:#e8eee3;
 }
 
-.menu-toggle {
-  display: none;
-  border: 0;
-  background: transparent;
-  padding: 8px;
-  cursor: pointer;
+/* Background image slider */
+
+.hero-slider{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
 }
 
-.menu-toggle span {
-  display: block;
-  width: 26px;
-  height: 2px;
-  margin: 5px;
-  background: var(--green-dark);
-  transition: .25s;
+.hero-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:0;
+  transition:opacity 1.2s ease;
+  transform:scale(1);
 }
 
-/* HERO */
-
-.hero {
-  position: relative;
-  min-height: clamp(470px, 44vw, 660px);
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-  overflow: hidden;
-  background: #e8f0dc;
+.hero-slide.active{
+  opacity:1;
 }
 
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url(images/newbanner.png) center 48%/cover no-repeat;
-}
+/* Dark overlay for text readability */
 
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  z-index:1;
   background:linear-gradient(
     90deg,
-    rgba(255,255,255,.98) 0%,
-    rgba(255,255,255,.92) 24%,
-    rgba(255,255,255,.42) 35%,
-    rgba(255,255,255,0) 70%
-  )
+    rgba(0,0,0,.65) 0%,
+    rgba(0,0,0,.40) 45%,
+    rgba(0,0,0,.08) 100%
+  );
 }
 
-.hero-content {
-  padding-block: 76px 105px;
+/* Hero text */
+
+.hero-copy{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+  padding:80px 30px;
+  color:#fff;
 }
 
-.eyebrow {
-  margin: 0 0 18px;
-  color: var(--green);
-  font-size: .92rem;
-  font-weight: 700;
-  letter-spacing: .16em;
+.hero-copy .eyebrow{
+  color:#c5f0d9;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:20px;
 }
 
-.hero h1 {
-  max-width: 720px;
-  margin: 0;
-  color: var(--green-deep);
-  font: 700 clamp(3.1rem, 7vw, 6.5rem)/.99 var(--serif);
-  letter-spacing: -.045em;
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(42px,6vw,76px);
+  font-weight:500;
+  line-height:1.08;
+  letter-spacing:-1.5px;
+  margin-bottom:22px;
+  max-width:700px;
 }
 
-.hero-subtitle {
-  margin: 22px 0 26px;
-  color: #303a32;
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-  line-height: 1.55;
+.hero h1 em{
+  color:#a8e3bd;
+  font-style:normal;
 }
 
-.button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 0 25px;
-  border-radius: 999px;
-  font-size: .95rem;
-  font-weight: 700;
-  transition: transform .2s, background .2s;
+.hero-description{
+  font-size:15px;
+  line-height:1.9;
+  color:#f0f0e9;
+  max-width:480px;
+  margin-bottom:30px;
 }
 
-.button:hover {
-  transform: translateY(-2px);
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:22px;
+  background:var(--orange);
+  color:#fff;
+  padding:15px 22px;
+  font-size:12px;
+  font-weight:700;
+  border-radius:2px;
+  transition:.3s;
 }
 
-.button-primary {
-  color: #fff;
-  background: linear-gradient(100deg, #16812e, #064b24);
+.primary-btn:hover{
+  background:var(--green);
+  transform:translateY(-3px);
 }
 
-.button-primary:hover {
-  background: #063b1c;
+.hero-note{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:10px;
+  letter-spacing:1px;
+  color:#fff;
+  margin-top:40px;
+  text-transform:uppercase;
 }
 
-.button span {
-  font-size: 1.2rem;
+.note-line{
+  height:1px;
+  width:32px;
+  background:#a8e3bd;
 }
 
-.hero-curve {
-  position: absolute;
-  bottom: -65px;
-  left: -5%;
-  width: 110%;
-  height: 110px;
-  border-radius: 50% 50% 0 0 / 50% 50% 0 0;
-  background: #fff;
+/* Banner arrows */
+
+.hero-arrow{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  color:var(--deep);
+  font-size:28px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.25s;
+}
+
+.hero-arrow:hover{
+  background:var(--green);
+  color:#fff;
+}
+
+.hero-prev{left:25px}
+.hero-next{right:25px}
+
+/* Banner dots */
+
+.hero-dots{
+  position:absolute;
+  z-index:5;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+}
+
+.hero-dots button{
+  width:10px;
+  height:10px;
+  border:1px solid #fff;
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+  padding:0;
+}
+
+.hero-dots button.active{
+  background:#fff;
 }
 
 /* COMMON SECTIONS */
 
-.section {
-  padding-block: clamp(62px, 8vw, 112px);
+.section-shell{
+  max-width:1180px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:24px;
+  padding-right:24px;
 }
 
-.about {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  align-items: center;
-  gap: clamp(38px, 8vw, 110px);
+/* CATEGORIES */
+
+.category-section{
+  padding-top:42px;
+  padding-bottom:42px;
+  display:grid;
+  grid-template-columns:1.05fr repeat(3,1fr);
+  gap:18px;
+  align-items:stretch;
 }
 
-.section-kicker {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 0 16px;
-  color: var(--green);
-  font-size: .95rem;
-  font-weight: 700;
-  letter-spacing: .16em;
+.category-intro{padding:12px 10px 10px 0}
+
+.eyebrow{
+  font-size:9px;
+  letter-spacing:1.8px;
+  font-weight:700;
+  color:var(--green);
+  margin-bottom:15px;
 }
 
-.section-kicker span {
-  width: 48px;
-  height: 1px;
-  background: #7cab75;
+.category-intro .eyebrow{
+  font-size:8px;
+  margin-bottom:10px;
 }
 
-.about h2,
-.section-heading h2,
-.contact-content h2 {
-  margin: 0;
-  color: var(--green-deep);
-  font: 600 clamp(2.5rem, 4.4vw, 4.2rem)/1.08 var(--serif);
+.category-intro h2{
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  line-height:1.05;
+  margin-bottom:12px;
 }
 
-.body-copy {
-  max-width: 560px;
-  margin: 20px 0 26px;
-  color: #3f4941;
-  font-size: clamp(1rem, 1.25vw, 1.13rem);
-  line-height: 1.8;
+.muted{
+  font-size:11px;
+  line-height:1.7;
+  color:var(--muted);
 }
 
-.about-image-wrap {
-  position: relative;
-  min-width: 0;
-  padding: 0 0 0 10px;
+.text-link{
+  display:inline-block;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.7px;
+  border-bottom:1px solid var(--green);
+  padding-bottom:5px;
+  margin-top:19px;
+  color:var(--deep);
 }
 
-.about-image-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -22px -18px -22px 8%;
-  z-index: -1;
-  border-radius: 34% 18% 30% 16%;
-  background: #edf6e8;
-  transform: rotate(3deg);
+.category-card{
+  background:#f3f3f0;
+  min-height:150px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  overflow:hidden;
+  transition:transform .25s;
 }
 
-.about-image-wrap img {
-  width: 100%;
-  height: clamp(260px, 30vw, 430px);
-  object-fit: cover;
-  border-radius: 28px;
+.category-card:hover{transform:translateY(-4px)}
+
+.category-card img{
+  width:100%;
+  height:112px;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+  padding:9px 18px;
 }
 
-/* PRODUCTS AND GALLERY */
-
-.products {
-  padding-top: 28px;
+.category-card span{
+  font-size:11px;
+  font-weight:600;
+  padding-bottom:12px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 38px;
+/* FEATURE BANNERS */
+
+.feature-banners{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding-bottom:43px;
 }
 
-.section-heading .section-kicker {
-  justify-content: center;
+.feature-banner{
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  background:#e8e8e3;
 }
 
-.section-heading h2 {
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
+.feature-banner:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.27),rgba(0,0,0,.03));
 }
 
-.section-heading > p:last-child {
-  margin: 12px 0 0;
-  color: var(--muted);
-  line-height: 1.6;
+.feature-banner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
 }
 
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 24px);
+.feature-banner:hover img{transform:scale(1.04)}
+
+.banner-content{
+  position:absolute;
+  z-index:1;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-align:center;
 }
 
-.product-card {
-  min-width: 0;
-  padding: 10px 10px 18px;
-  overflow: hidden;
-  text-align: center;
-  background: #fff;
-  border: 1px solid #e5eae4;
-  border-radius: 18px;
-  box-shadow: 0 5px 20px rgba(18,60,29,.05);
-  transition: transform .25s, box-shadow .25s;
+.banner-content p{
+  font-size:8px;
+  letter-spacing:1.5px;
+  margin-bottom:6px;
 }
 
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(18,60,29,.12);
+.banner-content h2{
+  font-family:"Playfair Display",serif;
+  font-size:35px;
+  line-height:1.05;
+  margin-bottom:12px;
 }
 
-.product-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1.05;
-  object-fit: cover;
-  border-radius: 12px;
-  background: var(--green-light);
+.banner-content a{
+  font-size:9px;
+  font-weight:700;
+  background:var(--orange);
+  padding:9px 15px;
+  border-radius:2px;
 }
 
-.product-card h3 {
-  margin: 15px 4px 0;
-  color: var(--green-deep);
-  font: 600 clamp(1rem, 1.35vw, 1.25rem)/1.25 var(--serif);
+.banner-content a span{margin-left:8px}
+
+/* PRODUCTS */
+
+.products-section{
+  padding-top:0;
+  padding-bottom:65px;
 }
 
-/* CONTACT */
-
-.contact-section {
-  position: relative;
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  margin-block: 24px 64px;
-  padding: clamp(32px, 5vw, 65px);
-  border-radius: 30px;
-  background: linear-gradient(105deg, #f0f7e9, #e5f1dc);
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:20px;
 }
 
-.contact-content {
-  position: relative;
-  z-index: 1;
-  width: 65%;
+.section-heading .eyebrow{
+  margin-bottom:7px;
+  font-size:8px;
 }
 
-.contact-kicker {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 0 0 14px;
-  color: var(--green);
-  font-weight: 700;
-  letter-spacing: .14em;
+.section-heading h2{
+  font-family:"Playfair Display",serif;
+  font-size:30px;
 }
 
-.contact-kicker span {
-  width: 48px;
-  height: 1px;
-  background: #77a86c;
+.heading-note{padding-bottom:5px}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px 17px;
 }
 
-.contact-content h2 {
-  max-width: 720px;
-  font-size: clamp(2rem, 3.3vw, 3.4rem);
+.product-card{min-width:0}
+
+.product-photo{
+  height:180px;
+  background:#f5f5f2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  margin-bottom:11px;
 }
 
-.contact-list {
-  display: grid;
-  gap: 12px;
-  margin-top: 24px;
-  color: var(--green-dark);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  font-weight: 600;
+.product-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:12px;
+  mix-blend-mode:multiply;
+  transition:transform .35s;
 }
 
-.contact-list a,
-.contact-list p {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0;
+.product-card:hover img{transform:scale(1.06)}
+
+.product-card h3{
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:5px;
 }
 
-.contact-icon {
-  width: 25px;
-  color: var(--green);
-  font-size: 1.25rem;
-  text-align: center;
+.product-card p{
+  font-size:10px;
+  line-height:1.6;
+  color:var(--muted);
 }
 
-.contact-image {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 43%;
-  height: 100%;
-  background:
-    linear-gradient(90deg, #eaf4e2 0%, rgba(234,244,226,.2) 30%, rgba(234,244,226,0) 55%),
-    url("https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1100&q=85")
-    center/cover no-repeat;
+/* WHO WE ARE */
+
+.who-section{
+  padding-top:58px;
+  padding-bottom:58px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+
+.who-image-wrap{
+  position:relative;
+  min-height:340px;
+  background:#edf1e8;
+  overflow:hidden;
+}
+
+.who-image-wrap img{
+  width:100%;
+  height:100%;
+  min-height:340px;
+  object-fit:cover;
+  display:block;
+}
+
+.who-copy h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.12;
+  margin-bottom:18px;
+}
+
+.who-copy h2 em{color:var(--green);font-style:normal}
+
+.who-copy .muted{
+  font-size:13px;
+  line-height:1.95;
+  max-width:510px;
+}
+
+.who-points{
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+.who-point strong{
+  display:block;
+  font-family:"Playfair Display",serif;
+  color:var(--green);
+  font-size:24px;
+}
+
+.who-point span{
+  font-size:9px;
+  letter-spacing:.8px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* GALLERY */
+
+.gallery-section{
+  padding-top:45px;
+  padding-bottom:65px;
+  overflow:hidden;
+}
+
+.gallery-track{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:auto;
+  padding:4px 2px 18px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+
+.gallery-track::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+
+.gallery-item{
+  flex:0 0 31%;
+  height:260px;
+  position:relative;
+  overflow:hidden;
+  scroll-snap-align:start;
+  background:#eef0e9;
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .45s;
+}
+
+.gallery-item:hover img{transform:scale(1.06)}
+
+.gallery-item:after{
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.45));
+  pointer-events:none;
+}
+
+.gallery-caption{
+  position:absolute;
+  z-index:1;
+  bottom:17px;
+  left:18px;
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.4px;
+}
+
+.gallery-controls{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.gallery-controls button{
+  width:36px;
+  height:36px;
+  border:1px solid #d9e2d8;
+  background:#fff;
+  color:var(--deep);
+  font-size:19px;
+  cursor:pointer;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.gallery-controls button:hover{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
 }
 
 /* FOOTER */
 
-.site-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 86px;
-  padding: 20px;
-  color: #fff;
-  text-align: center;
-  background: var(--green-deep);
+footer{background:#f7f3eb}
+
+.footer-main{
+  padding-top:38px;
+  padding-bottom:35px;
+  display:grid;
+  grid-template-columns:2fr 1fr 1.5fr;
+  gap:30px;
 }
 
-.site-footer p {
-  margin: 0;
-  font-size: .9rem;
+.footer-brand img{
+  width:120px;
+  height:60px;
+  object-fit:contain;
+  object-position:left center;
+  margin-bottom:8px;
+}
+
+.footer-brand p,.footer-small{
+  font-size:10px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.footer-main h3{
+  font-size:12px;
+  margin:10px 0 14px;
+}
+
+.footer-main>div:not(:first-child) a{
+  display:block;
+  font-size:10px;
+  color:#68736b;
+  margin:9px 0;
+}
+
+.copyright{
+  border-top:1px solid #e5e2d9;
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  max-width:1180px;
+  margin:auto;
+  font-size:9px;
+  color:#8a9089;
 }
 
 /* TABLET */
 
-@media (max-width: 900px) {
+@media(max-width:850px){
 
-  .header-inner {
-    min-height: 74px;
-  }
+  .main-nav{gap:17px}
+  .nav-wrap{gap:15px}
 
-  .brand img {
-    width: clamp(115px, 17vw, 165px);
-    max-height: 60px;
-  }
+  .hero{min-height:500px}
 
-  .primary-nav {
-    gap: 22px;
-  }
+  .hero-copy{padding:65px 65px}
 
-  .nav-link {
-    font-size: .92rem;
-  }
+  .category-section{grid-template-columns:repeat(3,1fr)}
+  .category-intro{grid-column:1/-1}
+  .category-intro h2 br{display:none}
+  .category-intro h2{font-size:25px}
+  .category-intro .muted{display:inline;margin-left:12px}
+  .category-intro .text-link{margin-left:12px}
 
-  .hero {
-    min-height: 510px;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.2rem, 8vw, 5.2rem);
-  }
-
-  .about {
-    gap: 42px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .contact-content {
-    width: 72%;
-  }
-
-  .contact-image {
-    width: 38%;
-    opacity: .8;
-  }
+  .product-photo{height:155px}
+  .who-section{gap:28px}
+  .gallery-item{flex-basis:44%;height:230px}
 }
 
 /* MOBILE */
 
-@media (max-width: 650px) {
+@media(max-width:650px){
 
-  html {
-    scroll-padding-top: 70px;
+  .site-header{height:70px}
+  .nav-wrap{padding:0 18px}
+  .brand img{width:100px;height:52px}
+  .menu-toggle{display:block;margin-left:auto}
+  .nav-cta{display:none}
+
+  .main-nav{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    background:#fbf9f4;
+    padding:15px 22px 22px;
+    box-shadow:0 12px 18px #0000000d;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
   }
 
-  .page-width {
-    width: min(100% - 36px, 560px);
+  .main-nav.open{display:flex}
+
+  .main-nav a{
+    width:100%;
+    padding:12px 0;
+    border-bottom:1px solid #eeece5;
+    font-size:13px;
   }
 
-  .header-inner {
-    width: calc(100% - 32px);
-    min-height: 68px;
-    gap: 10px;
+  /* Mobile full-width banner */
+
+  .hero{
+    min-height:570px;
+    align-items:center;
   }
 
-  /* MOBILE LOGO SIZE */
-
-  .brand {
-    max-width: 75%;
+  .hero-copy{
+    padding:65px 55px;
   }
 
-  .brand img {
-    width: clamp(125px, 38vw, 170px);
-    max-height: 52px;
-    object-fit: contain;
+  .hero h1{
+    font-size:clamp(38px,10vw,52px);
   }
 
-  .menu-toggle {
-    display: block;
-    z-index: 1002;
-    flex-shrink: 0;
+  .hero-description{
+    font-size:13px;
+    max-width:100%;
   }
 
-  .primary-nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 22px 18px;
-    background: #fff;
-    box-shadow: 0 12px 18px rgba(0,0,0,.08);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: .2s ease;
+  .hero-note{margin-top:25px}
+
+  .hero-arrow{
+    width:34px;
+    height:34px;
+    font-size:22px;
   }
 
-  .primary-nav.open {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
+  .hero-prev{left:10px}
+  .hero-next{right:10px}
+
+  .hero-dots{bottom:18px}
+
+  .section-shell{
+    padding-left:18px;
+    padding-right:18px;
   }
 
-  .nav-link {
-    padding: 13px 4px;
-    border-bottom: 1px solid #edf1eb;
+  .category-section{
+    padding-top:30px;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
   }
 
-  .nav-link::after {
-    display: none;
+  .category-intro{
+    grid-column:1/-1;
+    padding-bottom:5px;
   }
 
-  .nav-link.active {
-    color: var(--green);
+  .category-intro .muted{
+    display:block;
+    margin:0;
   }
 
-  .hero {
-    min-height: 590px;
-    align-items: flex-start;
+  .category-intro .text-link{
+    margin-left:0;
+    margin-top:12px;
   }
 
-  .hero-photo {
-    background-position: 62% center;
+  .category-card{min-height:145px}
+  .category-card img{height:105px}
+
+  .feature-banners{
+    grid-template-columns:1fr;
+    gap:12px;
+    padding-bottom:34px;
   }
 
-  .hero-shade {
-    background: linear-gradient(
-      90deg,
-      rgba(255,255,255,.96),
-      rgba(255,255,255,.83) 58%,
-      rgba(255,255,255,.25)
-    );
+  .feature-banner{height:190px}
+  .banner-content h2{font-size:31px}
+
+  .section-heading{
+    align-items:start;
+    flex-direction:column;
+    gap:6px;
   }
 
-  .hero-content {
-    padding-top: 88px;
-    padding-bottom: 110px;
+  .section-heading h2{font-size:28px}
+
+  .product-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:20px 12px;
   }
 
-  .eyebrow {
-    font-size: .75rem;
+  .product-photo{height:155px}
+  .product-card h3{font-size:11px}
+  .product-card p{font-size:9px}
+
+  .who-section{
+    grid-template-columns:1fr;
+    gap:24px;
+    padding-top:38px;
+    padding-bottom:38px;
   }
 
-  .hero h1 {
-    max-width: 500px;
-    font-size: clamp(3.15rem, 13vw, 4.5rem);
+  .who-image-wrap,.who-image-wrap img{
+    min-height:250px;
+    height:250px;
   }
 
-  .hero-subtitle {
-    max-width: 300px;
-    font-size: 1.05rem;
+  .who-copy h2{font-size:32px}
+
+  .gallery-section{
+    padding-top:32px;
+    padding-bottom:45px;
   }
 
-  .desktop-break {
-    display: none;
+  .gallery-item{
+    flex-basis:82%;
+    height:220px;
   }
 
-  .hero-curve {
-    bottom: -78px;
+  .gallery-controls{margin-top:8px}
+
+  .footer-main{
+    grid-template-columns:1fr 1fr;
+    gap:20px;
   }
 
-  .section {
-    padding-block: 58px;
-  }
+  .footer-brand{grid-column:1/-1}
 
-  .about {
-    grid-template-columns: 1fr;
-    gap: 38px;
-  }
-
-  .about-copy {
-    order: 1;
-  }
-
-  .about-image-wrap {
-    order: 2;
-    margin: 0 8px;
-  }
-
-  .about-image-wrap img {
-    height: 270px;
-  }
-
-  .about h2 {
-    font-size: 3rem;
-  }
-
-  .products {
-    padding-top: 12px;
-  }
-
-  .section-heading {
-    margin-bottom: 26px;
-  }
-
-  .section-heading .section-kicker {
-    gap: 10px;
-    font-size: .82rem;
-  }
-
-  .section-kicker span {
-    width: 28px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-
-  .product-card {
-    padding: 7px 7px 14px;
-    border-radius: 14px;
-  }
-
-  .product-card img {
-    border-radius: 9px;
-    aspect-ratio: 1 / 1;
-  }
-
-  .product-card h3 {
-    margin-top: 11px;
-    font-size: 1rem;
-  }
-
-  .contact-section {
-    display: block;
-    min-height: 0;
-    margin-block: 12px 42px;
-    padding: 30px 24px 210px;
-    border-radius: 22px;
-  }
-
-  .contact-content {
-    width: 100%;
-  }
-
-  .contact-content h2 {
-    font-size: 2.15rem;
-  }
-
-  .contact-image {
-    top: auto;
-    bottom: 0;
-    width: 100%;
-    height: 195px;
-    opacity: 1;
-    background-image:
-      linear-gradient(180deg, #eaf4e2 0%, rgba(234,244,226,.05) 40%),
-      url("https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=85");
-    background-position: center 55%;
-  }
-
-  .site-footer {
-    min-height: 76px;
+  .copyright{
+    gap:8px;
+    flex-direction:column;
+    padding:13px 18px;
   }
 }
 
-/* SMALL MOBILE */
+@media(max-width:380px){
 
-@media (max-width: 380px) {
-
-  .page-width {
-    width: calc(100% - 28px);
-  }
-
-  .header-inner {
-    min-height: 64px;
-  }
-
-  .brand img {
-    width: 125px;
-    max-height: 45px;
-  }
-
-  .hero {
-    min-height: 540px;
-  }
-
-  .hero h1 {
-    font-size: 2.85rem;
-  }
-
-  .button {
-    min-height: 44px;
-    padding-inline: 19px;
-    font-size: .88rem;
-  }
-
-  .product-grid {
-    gap: 9px;
-  }
-
-  .product-card h3 {
-    font-size: .92rem;
-  }
-
-  .contact-content h2 {
-    font-size: 1.9rem;
-  }
-
-  .contact-list {
-    font-size: .95rem;
-  }
+  .hero{min-height:530px}
+  .hero-copy{padding:55px 45px}
+  .hero h1{font-size:38px}
+  .product-photo{height:130px}
+  .category-card img{padding:7px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
+<!-- HEADER -->
 
-    <a class="brand" href="#home" aria-label="Green Spice home">
-      <img src="images/logo.png" alt="Green Spice Logo">
+<header class="site-header">
+  <div class="nav-wrap">
+
+    <a class="brand" href="#home" aria-label="Green Bytes home">
+      <img src="images/green-bytes-logo.webp" alt="Green Bytes logo">
     </a>
 
-    <button class="menu-toggle"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="primary-nav">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
-    <nav class="primary-nav" id="primary-nav">
-      <a class="nav-link active" href="#home">Home</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#products">Product</a>
-      <a class="nav-link" href="#gallery">Gallery</a>
-      <a class="nav-link" href="#contact">Contact</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#who-we-are">Who We Are</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
     </nav>
+
+    <a class="nav-cta" href="#products">Explore Spices <span>↗</span></a>
 
   </div>
 </header>
 
 <main>
 
+<!-- FULL WIDTH HERO BANNER -->
+
 <section class="hero" id="home">
-  <div class="hero-photo" role="img" aria-label="Colourful spices"></div>
-  <div class="hero-shade"></div>
 
-  <div class="hero-content page-width">
-    <p class="eyebrow">PURE • NATURAL • TRADITIONAL</p>
+  <!-- Background images -->
 
-    <h1>Freshness<br>in Every Spice</h1>
+  <div class="hero-slider">
 
-    <p class="hero-subtitle">
-      Bringing the goodness of nature<br class="desktop-break">
-      to your kitchen.
+    <img class="hero-slide active"
+      src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=2000&q=90"
+      alt="Colourful selection of aromatic spices">
+
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=2000&q=90"
+      alt="Aromatic spices in wooden bowls">
+
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=2000&q=90"
+      alt="Fresh spices and cooking ingredients">
+
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <!-- Banner text -->
+
+  <div class="hero-copy">
+
+    <p class="eyebrow">GREEN BYTES · PURE & NATURAL</p>
+
+    <h1>A little spice.<br><em>A lot of goodness.</em></h1>
+
+    <p class="hero-description">
+      Bring home the rich aroma, authentic flavour and natural goodness of carefully selected spices.
     </p>
 
-    <a class="button button-primary" href="#products">
-      Explore Our Products <span>→</span>
+    <a class="primary-btn" href="#products">
+      Discover our spices <span>→</span>
     </a>
+
+    <div class="hero-note">
+      <span class="note-line"></span>
+      Freshness in every flavour
+    </div>
+
   </div>
 
-  <div class="hero-curve"></div>
+  <!-- Previous and next arrows -->
+
+  <button class="hero-arrow hero-prev" type="button" aria-label="Previous banner">‹</button>
+  <button class="hero-arrow hero-next" type="button" aria-label="Next banner">›</button>
+
+  <!-- Slider dots -->
+
+  <div class="hero-dots" aria-label="Banner slide controls">
+    <button class="active" type="button" aria-label="Show banner 1"></button>
+    <button type="button" aria-label="Show banner 2"></button>
+    <button type="button" aria-label="Show banner 3"></button>
+  </div>
+
 </section>
 
-<section class="about section page-width" id="about">
+<!-- CATEGORIES -->
 
-  <div class="about-copy">
-    <p class="section-kicker"><span></span> WHO WE ARE <span></span></p>
+<section class="category-section section-shell" id="categories">
 
-    <h2>Green Spice</h2>
+  <div class="category-intro">
+    <p class="eyebrow">EXPLORE OUR RANGE</p>
+    <h2>Our<br>categories</h2>
+    <p class="muted">Flavours for every kitchen, selected with care.</p>
+    <a class="text-link" href="#products">VIEW ALL CATEGORIES ↗</a>
+  </div>
 
-    <p class="body-copy">
-      Green Spice brings you quality spices and natural ingredients,
-      carefully selected to add authentic flavour, freshness and
-      goodness to every meal.
+  <a class="category-card" href="#products">
+    <img src="images/cardmom.png">
+    <span>Whole Spices</span>
+  </a>
+
+  <a class="category-card" href="#products">
+    <img src="images/star-anise.png">
+    <span>Spice Powders</span>
+  </a>
+
+  <a class="category-card" href="#products">
+    <img src="images/pepper.png">
+    <span>Herbs & Seasonings</span>
+  </a>
+
+</section>
+
+<!-- WHO WE ARE -->
+
+<section class="who-section section-shell" id="who-we-are">
+
+  <div class="who-image-wrap">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85"
+      alt="Fresh ingredients and spices prepared for cooking">
+  </div>
+
+  <div class="who-copy">
+    <p class="eyebrow">GET TO KNOW GREEN BYTES</p>
+
+    <h2>Who We <em>Are</em></h2>
+
+    <p class="muted">
+      At Green Bytes, we believe that every memorable meal begins with ingredients you can trust. We bring together the colour, aroma and character of carefully selected spices to make everyday cooking more joyful. Our focus is simple: celebrate honest ingredients, authentic flavour and the little moments that make food special.
     </p>
 
-    <a class="button button-primary" href="#contact">
-      Learn More <span>→</span>
-    </a>
-  </div>
+    <div class="who-points">
+      <div class="who-point">
+        <strong>100%</strong>
+        <span>Flavour focused</span>
+      </div>
 
-  <div class="about-image-wrap">
-    <img src="images/about-img.jpg" alt="Green Spice products">
-  </div>
+      <div class="who-point">
+        <strong>Pure</strong>
+        <span>Simple ingredients</span>
+      </div>
 
-</section>
-
-<section class="products section page-width" id="products">
-
-  <div class="section-heading">
-    <p class="section-kicker"><span></span> OUR PRODUCTS <span></span></p>
-    <h2>Nature's Finest Spices</h2>
-    <p>Carefully selected ingredients to bring rich flavour to every dish.</p>
-  </div>
-
-  <div class="product-grid">
-
-    <article class="product-card">
-      <img src="images/cardmom.png" alt="Cardamom">
-      <h3>Cardamom</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/clove.png" alt="Clove">
-      <h3>Clove</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/pepper.png" alt="Black Pepper">
-      <h3>Black Pepper</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/star-anise.png" alt="Star Anise">
-      <h3>Star Anise</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/cinnamon.png" alt="Cinnamon">
-      <h3>Cinnamon</h3>
-    </article>
-
-  </div>
-</section>
-
-<section class="products section page-width" id="gallery">
-
-  <div class="section-heading">
-    <p class="section-kicker"><span></span> GALLERY <span></span></p>
-    <h2>Nature's Finest Spices</h2>
-    <p>Carefully selected ingredients to bring rich flavour to every dish.</p>
-  </div>
-
-  <div class="product-grid">
-
-    <article class="product-card">
-      <img src="images/cardmom.png" alt="Cardamom">
-      <h3>Cardamom</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/clove.png" alt="Clove">
-      <h3>Clove</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/pepper.png" alt="Black Pepper">
-      <h3>Black Pepper</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/star-anise.png" alt="Star Anise">
-      <h3>Star Anise</h3>
-    </article>
-
-    <article class="product-card">
-      <img src="images/cinnamon.png" alt="Cinnamon">
-      <h3>Cinnamon</h3>
-    </article>
-
-  </div>
-</section>
-
-<section class="contact-section page-width" id="contact">
-
-  <div class="contact-content">
-    <p class="contact-kicker">CONTACT US <span></span></p>
-
-    <h2>Let's connect with Green Spice</h2>
-
-    <div class="contact-list">
-
-      <a href="tel:+919876543210">
-        <span class="contact-icon">☎</span>
-        +91 98765 43210
-      </a>
-
-      <a href="mailto:info@greenspice.com">
-        <span class="contact-icon">✉</span>
-        info@greenspice.com
-      </a>
-
-      <p>
-        <span class="contact-icon">⌖</span>
-        Kerala, India
-      </p>
-
+      <div class="who-point">
+        <strong>Care</strong>
+        <span>In every selection</span>
+      </div>
     </div>
   </div>
 
-  <div class="contact-image" role="img"
-    aria-label="Peppercorns and fresh green leaves">
+</section>
+
+<!-- FEATURE BANNERS -->
+
+<section class="feature-banners section-shell" id="story-banners">
+
+  <article class="feature-banner banner-one">
+    <img src="https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=1100&q=85"
+      alt="Spices and ingredients arranged on a kitchen counter">
+
+    <div class="banner-content">
+      <p>THE HEART OF EVERY RECIPE</p>
+      <h2>Authentic<br>Flavours</h2>
+      <a href="#products">Explore range <span>→</span></a>
+    </div>
+  </article>
+
+  <article class="feature-banner banner-two">
+    <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1100&q=85"
+      alt="Aromatic spices in wooden bowls">
+
+    <div class="banner-content">
+      <p>GOODNESS FROM NATURE</p>
+      <h2>Simply<br>Natural</h2>
+      <a href="#who-we-are">Our story <span>→</span></a>
+    </div>
+  </article>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products-section section-shell" id="products">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">A WORLD OF FLAVOUR</p>
+      <h2>Our Products</h2>
+    </div>
+
+    <p class="muted heading-note">Carefully selected. Naturally flavourful.</p>
   </div>
 
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/pepper.png">
+      </div>
+      <h3>Black pepper</h3>
+      <p>Earthy aroma and vibrant golden colour.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/cinnamon.png">
+      </div>
+      <h3>Cinnamon</h3>
+      <p>Rich colour with a bold, warming taste.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/clove.png">
+      </div>
+      <h3>Cloves</h3>
+      <p>Aromatic pepper with a sharp, lively flavour.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/cardmom.png">
+      </div>
+      <h3>Green Cardamom</h3>
+      <p>Sweet fragrance for food and beverages.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/star-anise.png">
+      </div>
+      <h3>Star Anise</h3>
+      <p>Warm, sweet notes for everyday recipes.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/fennelseed.jpg">
+      </div>
+      <h3>Fennel Seeds</h3>
+      <p>Deep aroma and distinctive flavour.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/bay-leaf.png">
+      </div>
+      <h3>Bay Leaf</h3>
+      <p>Gentle citrus notes and a mellow taste.</p>
+    </article>
+
+    <article class="product-card">
+      <div class="product-photo">
+        <img src="images/clove.png">
+      </div>
+      <h3>Traditional Spice Mix</h3>
+      <p>A balanced blend to enrich your cooking.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section section-shell" id="gallery">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">A CLOSER LOOK</p>
+      <h2>Our Gallery</h2>
+    </div>
+
+    <div class="gallery-controls" aria-label="Gallery controls">
+      <button type="button" class="gallery-prev" aria-label="Scroll gallery left">‹</button>
+      <button type="button" class="gallery-next" aria-label="Scroll gallery right">›</button>
+    </div>
+  </div>
+
+  <div class="gallery-track" aria-label="Green Bytes photo gallery" tabindex="0">
+
+    <article class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85" alt="Colourful whole spices">
+      <span class="gallery-caption">A world of spices</span>
+    </article>
+
+    <article class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=900&q=85" alt="Spices arranged in wooden bowls">
+      <span class="gallery-caption">Naturally aromatic</span>
+    </article>
+
+    <article class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=900&q=85" alt="Fresh cooking ingredients">
+      <span class="gallery-caption">Made for your kitchen</span>
+    </article>
+
+    <article class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f5?auto=format&fit=crop&w=900&q=85" alt="Selection of herbs and spices">
+      <span class="gallery-caption">Flavour in every detail</span>
+    </article>
+
+    <article class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Fresh ingredients ready to cook">
+      <span class="gallery-caption">From nature to table</span>
+    </article>
+
+  </div>
 </section>
 
 </main>
 
-<footer class="site-footer">
-  <p>© <span id="year">2026</span> Green Spice. All Rights Reserved.</p>
+<!-- FOOTER -->
+
+<footer id="contact">
+
+  <div class="footer-main section-shell">
+
+    <div class="footer-brand">
+      <img src="images/green-bytes-logo.webp" alt="Green Bytes logo">
+      <p>Pure spices. Honest flavour.<br>Freshness in every bite.</p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <a href="#home">Home</a>
+      <a href="#who-we-are">Who We Are</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+
+    <div>
+      <h3>Get in touch</h3>
+      <a href="mailto:hello@greenbytes.com">hello@greenbytes.com</a>
+      <a href="tel:+910000000000">+91 00000 00000</a>
+      <p class="footer-small">Add your business address here</p>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    <span>© 2026 Green Bytes. All rights reserved.</span>
+    <span>Made with care, naturally.</span>
+  </div>
+
 </footer>
 
 <script>
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".primary-nav");
-const navLinks = document.querySelectorAll(".nav-link");
 
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
+/* MOBILE NAVIGATION */
 
-  menuButton.setAttribute("aria-expanded", String(isOpen));
+const toggle=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
 
-  menuButton.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation menu" : "Open navigation menu"
-  );
-});
+if(toggle && nav){
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
+  toggle.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
 
-    nav.classList.remove("open");
-
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation menu");
-
-    navLinks.forEach((item) => item.classList.remove("active"));
-
-    link.classList.add("active");
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    toggle.textContent=open?"×":"☰";
   });
-});
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+  nav.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click",()=>{
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+      toggle.setAttribute("aria-label","Open navigation");
+      toggle.textContent="☰";
+    });
+  });
+}
+
+/* HERO BANNER SLIDER */
+
+const heroSlides=document.querySelectorAll(".hero-slide");
+const heroDots=document.querySelectorAll(".hero-dots button");
+const heroPrev=document.querySelector(".hero-prev");
+const heroNext=document.querySelector(".hero-next");
+const heroSection=document.querySelector(".hero");
+
+let currentSlide=0;
+let heroTimer;
+
+function showHeroSlide(index){
+
+  currentSlide=(index+heroSlides.length)%heroSlides.length;
+
+  heroSlides.forEach((slide,i)=>{
+    slide.classList.toggle("active",i===currentSlide);
+  });
+
+  heroDots.forEach((dot,i)=>{
+    dot.classList.toggle("active",i===currentSlide);
+  });
+}
+
+function nextHeroSlide(){
+  showHeroSlide(currentSlide+1);
+}
+
+function previousHeroSlide(){
+  showHeroSlide(currentSlide-1);
+}
+
+function startHeroSlider(){
+  clearInterval(heroTimer);
+  heroTimer=setInterval(nextHeroSlide,4000);
+}
+
+if(heroSlides.length){
+
+  heroNext.addEventListener("click",()=>{
+    nextHeroSlide();
+    startHeroSlider();
+  });
+
+  heroPrev.addEventListener("click",()=>{
+    previousHeroSlide();
+    startHeroSlider();
+  });
+
+  heroDots.forEach((dot,index)=>{
+    dot.addEventListener("click",()=>{
+      showHeroSlide(index);
+      startHeroSlider();
+    });
+  });
+
+  heroSection.addEventListener("mouseenter",()=>{
+    clearInterval(heroTimer);
+  });
+
+  heroSection.addEventListener("mouseleave",()=>{
+    startHeroSlider();
+  });
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      clearInterval(heroTimer);
+    }else{
+      startHeroSlider();
+    }
+  });
+
+  startHeroSlider();
+}
+
+/* GALLERY SCROLLING */
+
+const galleryTrack=document.querySelector(".gallery-track");
+const galleryPrev=document.querySelector(".gallery-prev");
+const galleryNext=document.querySelector(".gallery-next");
+
+if(galleryTrack && galleryPrev && galleryNext){
+
+  let autoScroll=null;
+  let resumeTimer=null;
+  let isPaused=false;
+
+  const speed=0.7;
+
+  function getScrollStep(){
+    const item=galleryTrack.querySelector(".gallery-item");
+
+    return item
+      ? item.getBoundingClientRect().width+16
+      : 300;
+  }
+
+  function startAutoScroll(){
+
+    if(autoScroll || isPaused) return;
+
+    autoScroll=setInterval(()=>{
+
+      const maxScroll=galleryTrack.scrollWidth-galleryTrack.clientWidth;
+
+      if(maxScroll<=0) return;
+
+      if(galleryTrack.scrollLeft>=maxScroll-2){
+        galleryTrack.scrollLeft=0;
+      }else{
+        galleryTrack.scrollLeft+=speed;
+      }
+
+    },20);
+  }
+
+  function stopAutoScroll(){
+
+    if(autoScroll){
+      clearInterval(autoScroll);
+      autoScroll=null;
+    }
+  }
+
+  function pauseAutoScroll(){
+    isPaused=true;
+    stopAutoScroll();
+    clearTimeout(resumeTimer);
+  }
+
+  function resumeAutoScroll(){
+
+    clearTimeout(resumeTimer);
+
+    resumeTimer=setTimeout(()=>{
+      isPaused=false;
+      startAutoScroll();
+    },2000);
+  }
+
+  galleryPrev.addEventListener("click",()=>{
+    pauseAutoScroll();
+
+    galleryTrack.scrollBy({
+      left:-getScrollStep(),
+      behavior:"smooth"
+    });
+
+    resumeAutoScroll();
+  });
+
+  galleryNext.addEventListener("click",()=>{
+
+    pauseAutoScroll();
+
+    const maxScroll=galleryTrack.scrollWidth-galleryTrack.clientWidth;
+
+    if(galleryTrack.scrollLeft>=maxScroll-5){
+
+      galleryTrack.scrollTo({
+        left:0,
+        behavior:"smooth"
+      });
+
+    }else{
+
+      galleryTrack.scrollBy({
+        left:getScrollStep(),
+        behavior:"smooth"
+      });
+
+    }
+
+    resumeAutoScroll();
+  });
+
+  galleryTrack.addEventListener("mouseenter",pauseAutoScroll);
+
+  galleryTrack.addEventListener("mouseleave",()=>{
+    isPaused=false;
+    startAutoScroll();
+  });
+
+  galleryTrack.addEventListener("focusin",pauseAutoScroll);
+
+  galleryTrack.addEventListener("focusout",()=>{
+    isPaused=false;
+    startAutoScroll();
+  });
+
+  galleryTrack.addEventListener("touchstart",pauseAutoScroll,{passive:true});
+  galleryTrack.addEventListener("touchend",resumeAutoScroll,{passive:true});
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      stopAutoScroll();
+    }else if(!isPaused){
+      startAutoScroll();
+    }
+  });
+
+  startAutoScroll();
+}
+
 </script>
 
 </body>
